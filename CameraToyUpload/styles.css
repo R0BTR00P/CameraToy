@@ -1,11 +1,10 @@
 ﻿:root {
-  --bg: #0b1020;
-  --panel: #121a30;
-  --text: #e6ecff;
-  --muted: #9db0dd;
-  --accent: #48d1cc;
-  --accent2: #62ffa8;
-  --border: #253356;
+  --bg: #1a1a1a;
+  --bar: #222;
+  --panel: #202020;
+  --line: #2b2b2b;
+  --text: #f1f1f1;
+  --muted: #cfcfcf;
 }
 
 * {
@@ -15,97 +14,64 @@
 html,
 body {
   margin: 0;
-  min-height: 100%;
-  background: radial-gradient(circle at 10% 0%, #17264a 0%, var(--bg) 55%);
+  height: 100%;
+  background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", "Inter", system-ui, sans-serif;
-}
-
-body {
-  padding: 14px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.topbar h1 {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
-.topbar p {
-  margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
 }
 
 .layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
 }
 
 .panel {
-  background: linear-gradient(180deg, #131d39, var(--panel));
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
 }
 
-.controls .row {
+.controls.toolbar {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  padding: 10px 10px 8px;
+  background: linear-gradient(90deg, #1f1f1f, #252525);
+}
+
+.row {
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  align-items: center;
-  margin-bottom: 10px;
 }
 
-.controls .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 8px;
-  margin-bottom: 10px;
+.toolbarRow {
+  margin-bottom: 8px;
 }
 
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 0.85rem;
-  color: var(--muted);
+.toolbarRow:last-child {
+  margin-bottom: 0;
 }
 
-label.check {
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  color: var(--text);
-}
-
+button,
 select,
-input[type="range"],
-button {
-  border-radius: 8px;
-  border: 1px solid #31426e;
-  background: #0e1730;
-  color: var(--text);
-  padding: 7px 9px;
+input[type="range"] {
+  border: 1px solid #2f2f2f;
+  background: #323232;
+  color: #f3f3f3;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 0.95rem;
 }
 
 button {
   cursor: pointer;
-  background: linear-gradient(180deg, #1f3569, #182b58);
-  border-color: #3f5999;
-  font-weight: 600;
 }
 
 button:hover {
-  filter: brightness(1.08);
+  background: #3a3a3a;
 }
 
 button:disabled {
@@ -114,50 +80,69 @@ button:disabled {
 }
 
 button.big {
-  background: linear-gradient(180deg, var(--accent2), #2fd38a);
-  color: #052114;
-  font-size: 1rem;
-  letter-spacing: 0.2px;
+  font-weight: 600;
 }
 
 button.ghost {
-  background: #111a34;
+  background: #303030;
 }
 
-.statusbar {
-  display: flex;
-  justify-content: space-between;
+button.active {
+  background: #444;
+  border-color: #555;
+}
+
+label {
+  color: var(--muted);
+}
+
+.inlineField {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-size: 1.05rem;
+  color: #ddd;
+}
+
+.inlineField select {
+  min-width: 150px;
+}
+
+.inlineSlider {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  color: #efefef;
+}
+
+.inlineSlider input[type="range"] {
+  width: 220px;
+  height: 10px;
+  padding: 0;
 }
 
 #statusText {
-  color: #b8cffd;
-  font-size: 0.92rem;
+  margin-left: auto;
+  white-space: nowrap;
+  color: #e8e8e8;
+  font-size: 1.02rem;
 }
 
-#logBox {
-  margin: 8px 0 0;
-  border: 1px solid #2b3a63;
-  border-radius: 8px;
-  background: #090d18;
-  color: #90d39f;
-  font-family: "Cascadia Mono", "Consolas", monospace;
-  font-size: 0.78rem;
+.preview {
+  flex: 1;
   padding: 8px;
-  max-height: 140px;
-  overflow: auto;
+  border: 0;
 }
 
 .canvasWrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 240px;
-  border-radius: 10px;
+  height: 100%;
+  min-height: 320px;
   overflow: hidden;
   background: #000;
-  border: 1px solid #2a3a63;
+  border: 1px solid #161616;
 }
 
 #sourceVideo,
@@ -173,65 +158,101 @@ button.ghost {
   pointer-events: none;
 }
 
+.utilityPanel,
+.captures {
+  margin: 8px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.utilityPanel h2,
 .captures h2 {
-  margin: 0;
+  margin: 0 0 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+label.check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: #e6e6e6;
 }
 
 .captures p {
-  margin: 4px 0 10px;
-  color: var(--muted);
-  font-size: 0.9rem;
+  margin: 2px 0 8px;
+  color: #c5c5c5;
 }
 
 .captureList {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 8px;
 }
 
 .captureCard {
-  border: 1px solid #33497f;
-  border-radius: 10px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
   padding: 6px;
-  background: #0f1831;
+  background: #2a2a2a;
   cursor: pointer;
 }
 
 .captureCard img,
 .captureCard video {
   width: 100%;
-  height: 85px;
+  height: 88px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 6px;
   display: block;
 }
 
 .captureCard .meta {
   margin-top: 5px;
-  font-size: 0.74rem;
-  color: #c0cff4;
+  font-size: 0.78rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: #dbdbdb;
 }
 
-@media (min-width: 1280px) {
-  .layout {
-    grid-template-columns: 1.25fr 1fr;
-    grid-template-areas:
-      "controls controls"
-      "preview captures";
+#logBox {
+  margin: 8px 0 0;
+  border: 1px solid #313131;
+  border-radius: 6px;
+  background: #111;
+  color: #9fdfaa;
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 0.8rem;
+  padding: 8px;
+  max-height: 160px;
+  overflow: auto;
+}
+
+@media (max-width: 900px) {
+  .inlineSlider {
+    font-size: 1rem;
   }
 
-  .controls {
-    grid-area: controls;
+  .inlineSlider input[type="range"] {
+    width: 140px;
   }
 
-  .preview {
-    grid-area: preview;
-  }
-
-  .captures {
-    grid-area: captures;
+  #statusText {
+    width: 100%;
+    margin-left: 0;
   }
 }

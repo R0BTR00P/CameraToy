@@ -9,47 +9,53 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>Camera Web</h1>
-      <p>ChromeOS-ready camera site with filters, lenses, photo and video.</p>
-    </div>
-    <button id="installBtn" class="ghost" hidden>Install</button>
-  </header>
-
   <main class="layout">
-    <section class="panel controls">
-      <div class="row">
-        <button id="startBtn">Launch Camera</button>
+    <section class="panel controls toolbar">
+      <div class="row toolbarRow">
         <button id="photoBtn" class="big" disabled>Take Photo</button>
         <button id="recBtn" disabled>Start Video</button>
-        <button id="stopBtn" disabled>Stop</button>
+        <button id="stopBtn" disabled>Stop Video</button>
+        <button id="settingsBtn" class="ghost">Settings</button>
+        <button id="extraBtn" class="ghost">Extra</button>
+        <button id="galleryBtn" class="ghost">Gallery</button>
+        <label class="inlineField">Filter:
+          <select id="filterSelect"></select>
+        </label>
+        <label class="inlineField">Lens:
+          <select id="lensSelect"></select>
+        </label>
+        <button id="startBtn" class="ghost">Launch Camera</button>
+        <button id="installBtn" class="ghost" hidden>Install</button>
+        <span id="statusText">Ready to launch camera.</span>
       </div>
 
+      <div class="row toolbarRow">
+        <label class="inlineSlider">Zoom:
+          <input id="zoom" type="range" min="1" max="3" step="0.05" value="1" />
+          <span id="zoomValue">1.0x</span>
+        </label>
+        <label class="inlineSlider">Tint:
+          <input id="tint" type="range" min="-180" max="180" step="1" value="0" />
+          <span id="tintValue">0 deg</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel preview">
+      <div class="canvasWrap">
+        <video id="sourceVideo" autoplay playsinline muted></video>
+        <canvas id="previewCanvas"></canvas>
+      </div>
+    </section>
+
+    <section id="settingsPanel" class="panel utilityPanel" hidden>
+      <h2>Settings</h2>
       <div class="grid">
         <label>Camera
           <select id="cameraSelect"></select>
         </label>
         <label>Microphone
           <select id="micSelect"></select>
-        </label>
-        <label>Filter
-          <select id="filterSelect"></select>
-        </label>
-        <label>Lens
-          <select id="lensSelect"></select>
-        </label>
-      </div>
-
-      <div class="grid">
-        <label>Lens Intensity <span id="lensValue">1.00x</span>
-          <input id="lensIntensity" type="range" min="0.4" max="2.4" step="0.05" value="1" />
-        </label>
-        <label>Zoom <span id="zoomValue">1.0x</span>
-          <input id="zoom" type="range" min="1" max="3" step="0.05" value="1" />
-        </label>
-        <label>Tint <span id="tintValue">0 deg</span>
-          <input id="tint" type="range" min="-180" max="180" step="1" value="0" />
         </label>
         <label>Quality
           <select id="qualitySelect">
@@ -58,10 +64,6 @@
             <option value="1080p">1080p</option>
           </select>
         </label>
-      </div>
-
-      <div class="row">
-        <label class="check"><input id="useMic" type="checkbox" checked /> Use microphone in recording</label>
         <label>FPS
           <select id="fpsSelect">
             <option value="24">24</option>
@@ -76,24 +78,27 @@
             <option value="8000000">Ultra</option>
           </select>
         </label>
+      </div>
+      <div class="row">
+        <label class="check"><input id="useMic" type="checkbox" checked /> Use microphone in recording</label>
         <button id="refreshBtn" class="ghost">Refresh Devices</button>
       </div>
+    </section>
 
-      <div class="statusbar">
-        <span id="statusText">Ready to launch camera.</span>
+    <section id="extraPanel" class="panel utilityPanel" hidden>
+      <h2>Extra</h2>
+      <div class="grid">
+        <label>Lens Intensity <span id="lensValue">1.00x</span>
+          <input id="lensIntensity" type="range" min="0.4" max="2.4" step="0.05" value="1" />
+        </label>
+      </div>
+      <div class="row">
         <button id="toggleLogBtn" class="ghost">Logs</button>
       </div>
       <pre id="logBox" hidden></pre>
     </section>
 
-    <section class="panel preview">
-      <div class="canvasWrap">
-        <video id="sourceVideo" autoplay playsinline muted></video>
-        <canvas id="previewCanvas"></canvas>
-      </div>
-    </section>
-
-    <section class="panel captures">
+    <section id="capturePanel" class="panel captures" hidden>
       <h2>Captures</h2>
       <p>Click any card to download.</p>
       <div id="captureList" class="captureList"></div>

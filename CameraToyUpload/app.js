@@ -4,6 +4,9 @@ const el = {
   photo: document.getElementById('photoBtn'),
   rec: document.getElementById('recBtn'),
   stop: document.getElementById('stopBtn'),
+  settingsBtn: document.getElementById('settingsBtn'),
+  extraBtn: document.getElementById('extraBtn'),
+  galleryBtn: document.getElementById('galleryBtn'),
   install: document.getElementById('installBtn'),
   refresh: document.getElementById('refreshBtn'),
   logBtn: document.getElementById('toggleLogBtn'),
@@ -25,7 +28,10 @@ const el = {
   bitrate: document.getElementById('bitrateSelect'),
   video: document.getElementById('sourceVideo'),
   canvas: document.getElementById('previewCanvas'),
-  list: document.getElementById('captureList')
+  list: document.getElementById('captureList'),
+  settingsPanel: document.getElementById('settingsPanel'),
+  extraPanel: document.getElementById('extraPanel'),
+  capturePanel: document.getElementById('capturePanel')
 };
 
 const FILTERS = [
@@ -71,14 +77,37 @@ const fctx = fx.getContext('2d');
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
+function setPanel(panel, button, show) {
+  if (!panel || !button) return;
+  panel.hidden = !show;
+  button.classList.toggle('active', show);
+}
+
+function toggleUtility(target) {
+  const map = [
+    [el.settingsPanel, el.settingsBtn],
+    [el.extraPanel, el.extraBtn],
+    [el.capturePanel, el.galleryBtn]
+  ];
+
+  for (const [panel, button] of map) {
+    if (!panel || !button) continue;
+    const open = panel === target ? panel.hidden : false;
+    setPanel(panel, button, open);
+  }
+}
+
 function log(msg) {
   const line = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  if (!el.log) return;
   el.log.textContent += (el.log.textContent ? '\n' : '') + line;
   el.log.scrollTop = el.log.scrollHeight;
 }
 
 function status(text) {
-  el.status.textContent = text;
+  if (el.status) {
+    el.status.textContent = text;
+  }
   log(text);
 }
 
@@ -285,6 +314,7 @@ async function startCamera() {
     await el.video.play();
 
     state.ready = true;
+    el.start.textContent = 'Reopen Camera';
     el.photo.disabled = false;
     el.rec.disabled = false;
     el.stop.disabled = true;
@@ -339,6 +369,7 @@ function addCapture(blob, type) {
 
   card.addEventListener('click', () => download(blob, name));
   el.list.prepend(card);
+  setPanel(el.capturePanel, el.galleryBtn, true);
 }
 
 async function takePhoto() {
@@ -444,6 +475,9 @@ function wire() {
   el.photo.addEventListener('click', takePhoto);
   el.rec.addEventListener('click', startRecording);
   el.stop.addEventListener('click', stopRecording);
+  el.settingsBtn.addEventListener('click', () => toggleUtility(el.settingsPanel));
+  el.extraBtn.addEventListener('click', () => toggleUtility(el.extraPanel));
+  el.galleryBtn.addEventListener('click', () => toggleUtility(el.capturePanel));
 
   el.refresh.addEventListener('click', () => refreshDevices().then(() => status('Device list refreshed.')));
 
@@ -490,7 +524,8 @@ function init() {
 
   resize();
   window.addEventListener('resize', resize);
-  status('Ready. Click Launch Camera.');
+  status('Launching camera...');
+  startCamera();
   animate();
 }
 
